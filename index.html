@@ -1,26 +1,93 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-    <title>C-Side Field App</title>
-    <meta name="description" content="C-Side Roofing & Construction - Field Sales & Inspection App" />
-    <meta name="author" content="C-Side Roofing & Construction" />
-    <meta name="theme-color" content="#1a365d" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="C-Side" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>C-Side | Field Hub</title>
 
-    <meta property="og:title" content="C-Side Field App" />
-    <meta property="og:description" content="Field Sales & Inspection App for C-Side Roofing" />
-    <meta property="og:type" content="website" />
+  <!-- Mapbox (required for map mode) -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js"></script>
 
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  </head>
+  <!-- Your Vite build outputs -->
+  <link rel="stylesheet" href="/dist/assets/app.css" />
+</head>
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div class="brand-text">
+        <div class="brand-title">C-Side Field Hub</div>
+        <div class="brand-subtitle">Rep: <span id="rep-email">—</span></div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button data-view="field" data-active="true">Field</button>
+      <button data-view="dashboard">Dashboard</button>
+      <button data-view="admin">Admin</button>
+    </nav>
+
+    <div class="actions">
+      <button id="logoutBtn" class="logout">Logout</button>
+    </div>
+  </header>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <div class="loading-title">Loading Field Hub…</div>
+      <div class="loading-sub">Authenticating + syncing data</div>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <main class="layout">
+    <!-- MAP -->
+    <section class="map-wrap">
+      <div class="filters">
+        <button class="filter" data-filter="all">All</button>
+        <button class="filter" data-filter="pending">Pending</button>
+        <button class="filter" data-filter="approved">Approved</button>
+        <button class="filter" data-filter="rejected">Rejected</button>
+        <button class="filter" data-filter="reviewed">Reviewed</button>
+      </div>
+
+      <div id="map" class="map"></div>
+    </section>
+
+    <!-- DRAWER -->
+    <aside id="drawer" class="drawer">
+      <div class="drawer-handle"></div>
+
+      <div class="drawer-top">
+        <div class="drawer-title">
+          <h2>Tap a pin to open a job</h2>
+          <p>Use Map view for daily routing & on-site workflow.</p>
+        </div>
+        <div class="status-badge">Ready</div>
+      </div>
+
+      <div class="drawer-toolbar">
+        <button class="tool" data-action="refresh">Refresh</button>
+        <button class="tool" data-action="whoami">whoami</button>
+        <button class="tool" data-action="health">health</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- main.js will inject:
+             - #cside-details (when selected)
+             - #cside-list (always)
+        -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- Your Vite build JS -->
+  <script type="module" src="/dist/assets/app.js"></script>
+</body>
 </html>
